@@ -1,0 +1,663 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+.font-mono { font-family: 'JetBrains Mono', monospace; }
+.font-inter { font-family: 'Inter', sans-serif; }
+
+body {
+    overflow-x: hidden;
+}
+
+/* General Backgrounds */
+.matrix-bg {
+    background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 50%, #16213e 100%);
+}
+
+.glow {
+    box-shadow: 0 0 25px rgba(0, 255, 157, 0.4); /* Stronger glow */
+}
+
+.grid-pattern {
+    background-image: 
+        linear-gradient(rgba(0, 255, 157, 0.1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 255, 157, 0.1) 1px, transparent 1px);
+    background-size: 50px 50px;
+}
+
+.hover-glow:hover {
+    box-shadow: 0 0 40px rgba(0, 255, 157, 0.7); /* Stronger hover glow */
+    transform: translateY(-3px); /* More pronounced lift */
+    transition: all 0.3s ease;
+}
+
+/* Interactive bubble effect */
+.bubble {
+    position: absolute;
+    background-color: rgba(0, 255, 157, 0.4); /* Slightly more visible */
+    border-radius: 50%;
+    transform: scale(0);
+    animation: pop 2s forwards;
+    pointer-events: none;
+}
+@keyframes pop {
+    to {
+        transform: scale(1);
+        opacity: 0;
+    }
+}
+
+/* Fixed shapes animations */
+.fixed-shape {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: rgba(0, 255, 157, 0.15); /* Slightly more visible */
+    border-radius: 50%;
+    animation: move-shapes 20s linear infinite alternate;
+}
+@keyframes move-shapes {
+    from { transform: translate(0, 0) scale(1); }
+    to { transform: translate(var(--x), var(--y)) scale(1.2); }
+}
+
+/* Profile picture with animated border */
+.profile-pic-container {
+    position: relative;
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 2rem;
+    z-index: 2;
+}
+.profile-pic-container::before {
+    content: '';
+    position: absolute;
+    top: -5px;
+    left: -5px;
+    right: -5px;
+    bottom: -5px;
+    border-radius: 50%;
+    padding: 5px;
+    background: linear-gradient(45deg, #00ff9d, #3498db, #9b59b6, #e74c3c);
+    background-size: 400% 400%;
+    animation: gradient-animation 10s ease infinite;
+    z-index: -1;
+}
+.profile-pic {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+@keyframes gradient-animation {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* "OMAR" Typing Effect */
+#typing-text {
+    opacity: 1;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+/* Continuous Lightning Effect */
+.lightning-effect {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 120%;
+    height: 120%;
+    pointer-events: none;
+    animation: lightning-bolt 2.5s infinite ease-in-out;
+    opacity: 0;
+    z-index: -1;
+}
+@keyframes lightning-bolt {
+    0%, 100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.95);
+        filter: brightness(0.5);
+    }
+    50% {
+        opacity: 0.8;
+        transform: translate(-50%, -50%) scale(1);
+        filter: brightness(2);
+        background: radial-gradient(circle, rgba(0,255,157,0.5) 0%, transparent 70%);
+    }
+}
+
+/* Matrix Rain Effect */
+.matrix-rain-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: -2; /* Below interactive-bg but above aurora */
+}
+.matrix-column {
+    position: absolute;
+    width: 15px; /* Width of each column */
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 16px;
+    color: #00ff9d; /* Green color for matrix */
+    opacity: 0.7;
+    white-space: nowrap;
+    animation: matrix-fall linear infinite;
+    text-shadow: 0 0 8px rgba(0, 255, 157, 0.5); /* Subtle glow */
+}
+.matrix-column span {
+    display: block;
+    animation: matrix-char-change 0.1s linear infinite;
+}
+
+@keyframes matrix-fall {
+    from { transform: translateY(-100%); }
+    to { transform: translateY(100vh); }
+}
+@keyframes matrix-char-change {
+    0% { content: attr(data-char-0); }
+    25% { content: attr(data-char-1); }
+    50% { content: attr(data-char-2); }
+    75% { content: attr(data-char-3); }
+    100% { content: attr(data-char-4); }
+}
+
+/* Aurora Borealis Effect */
+.aurora-effect {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 20% 80%, rgba(0, 255, 157, 0.15) 0%, transparent 50%), /* Stronger green */
+                radial-gradient(circle at 80% 20%, rgba(52, 152, 219, 0.15) 0%, transparent 50%); /* Stronger blue */
+    background-size: 200% 200%;
+    animation: aurora-move 30s linear infinite alternate;
+    z-index: -3; /* Farthest back */
+}
+@keyframes aurora-move {
+    0% { background-position: 0% 0%; }
+    100% { background-position: 100% 100%; }
+}
+
+/* Glitch Effect for H1 */
+#typing-text.glitch {
+    animation: glitch-effect 0.8s infinite alternate; /* Faster, more intense glitch */
+}
+@keyframes glitch-effect {
+    0% {
+        text-shadow: 0.05em 0 0 rgba(0, 255, 157, 0.8),
+                     -0.05em -0.025em 0 rgba(52, 152, 219, 0.8),
+                     0.025em 0.05em 0 rgba(155, 89, 182, 0.8);
+        transform: translate(-0.025em, 0.025em);
+    }
+    14% {
+        text-shadow: -0.05em -0.025em 0 rgba(0, 255, 157, 0.8),
+                     0.025em 0.05em 0 rgba(52, 152, 219, 0.8),
+                     -0.05em 0.025em 0 rgba(155, 89, 182, 0.8);
+        transform: translate(0.025em, -0.025em);
+    }
+    15% {
+        text-shadow: none;
+        transform: none;
+    }
+    100% {
+        text-shadow: none;
+        transform: none;
+    }
+}
+
+
+/* NEW: Skills 3D Sphere */
+.skills-3d-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 75vh; /* Maintain height */
+    perspective: 1200px; /* Perspective for 3D effect */
+    overflow: hidden; /* Hide overflow from 3D rotation */
+}
+
+.skills-3d-sphere {
+    position: relative;
+    width: 600px; /* Base size for the sphere */
+    height: 600px;
+    transform-style: preserve-3d;
+    animation: rotate-3d-sphere 40s linear infinite; /* Slower, continuous rotation */
+    transform-origin: center center;
+}
+
+@keyframes rotate-3d-sphere {
+    from { transform: rotateY(0deg) rotateX(0deg); }
+    to { transform: rotateY(360deg) rotateX(360deg); }
+}
+
+.skill-item-wrapper {
+    position: absolute;
+    width: 140px; /* Size of individual skill cards */
+    height: 140px;
+    top: 50%;
+    left: 50%;
+    margin-top: -70px; /* Half of height */
+    margin-left: -70px; /* Half of width */
+    transform-style: preserve-3d;
+    transition: transform 0.5s ease-out; /* Smooth transition for individual item movement */
+    /* Initial transform will be set by JS for 3D positioning */
+}
+
+.flip-card-inner {
+    width: 100%;
+    height: 100%;
+    transition: transform 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55); /* Springy transition */
+    transform-style: preserve-3d;
+    position: relative;
+    border-radius: 50%;
+    /* No counter-rotation here, as items are positioned in 3D space */
+}
+
+.skill-item-wrapper:hover .flip-card-inner {
+    transform: rotateY(180deg) scale(1.1) translateZ(50px); /* Scale up, flip, and bring forward */
+    box-shadow: 0 0 50px rgba(0, 255, 157, 1); /* Intense glow on hover */
+    z-index: 100; /* Bring to front on hover */
+}
+
+.flip-card-front, .flip-card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+}
+.flip-card-back {
+    transform: rotateY(180deg);
+}
+/* Skill item hover effects */
+.skill-item-wrapper:hover .flip-card-front {
+    border-color: rgba(0, 255, 157, 1);
+}
+.skill-item-wrapper:hover .flip-card-back {
+    border-color: rgba(0, 255, 157, 1);
+}
+
+/* NEW: Skills Section Background */
+.skills-bg {
+    background: radial-gradient(circle at 50% 50%, rgba(0, 255, 157, 0.08) 0%, transparent 70%),
+                linear-gradient(45deg, #1a1a2e, #0f0f23);
+    position: relative;
+    overflow: hidden;
+}
+.skills-bg::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('data:image/svg+xml,%3Csvg width="6" height="6" viewBox="0 0 6 6" xmlns="http://www.w3.org/2000/svg"%3E%3Cg fill="%2300ff9d" fill-opacity="0.15" fill-rule="evenodd"%3E%3Cpath d="M5 0h1L0 6V5zM6 5v1H0z"/%3E%3C/g%3E%3C/svg%3E');
+    opacity: 0.7;
+    z-index: -1;
+}
+
+
+/* Journey Section Animations */
+.line-animation {
+    opacity: 0;
+    transform: scale(0.8) translateY(20px);
+}
+.line-animation.visible {
+    animation-fill-mode: forwards;
+}
+#line1.visible { animation: fade-in 1s forwards; }
+#line2.visible { animation: zoom-out 1s forwards; }
+#line3.visible { animation: slide-up 1s forwards; }
+#line4.visible { animation: fade-in 1s forwards; }
+#line5.visible { animation: slide-up 1s forwards; }
+
+@keyframes fade-in {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+@keyframes zoom-out {
+    from { opacity: 0; transform: scale(1.2); }
+    to { opacity: 1; transform: scale(1); }
+}
+@keyframes slide-up {
+    from { opacity: 0; transform: translateY(50px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* NEW: Journey Section Background */
+.journey-bg {
+    background: linear-gradient(to bottom, #1a1a2e, #0f0f23);
+    position: relative;
+    overflow: hidden;
+}
+.journey-bg::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('data:image/svg+xml,%3Csvg width="100" height="100" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"%3E%3Cpath d="M11 0c0 5.523 4.477 10 10 10 5.523 0 10-4.477 10-10S26.523 0 21 0s-10 4.477-10 10zM49 8c0 5.523 4.477 10 10 10 5.523 0 10-4.477 10-10S64.523 8 59 8s-10 4.477-10 10zM11 48c0 5.523 4.477 10 10 10 5.523 0 10-4.477 10-10S26.523 48 21 48s-10 4.477-10 10zM49 58c0 5.523 4.477 10 10 10 5.523 0 10-4.477 10-10S64.523 58 59 58s-10 4.477-10 10z" fill="%2300ff9d" fill-opacity="0.08"/%3E%3C/svg%3E');
+    background-size: 100px 100px;
+    opacity: 0.9;
+    z-index: -1;
+}
+
+
+/* Projects Section Animations */
+.project-item {
+    opacity: 0;
+    transition: opacity 0.8s, transform 0.8s;
+}
+.fade-in-left.visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+.fade-in-right.visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+.scale-up.visible { /* New animation */
+    opacity: 1;
+    transform: scale(1);
+}
+.slide-up.visible { /* New animation */
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.fade-in-left {
+    transform: translateX(-50px);
+}
+.fade-in-right {
+    transform: translateX(50px);
+}
+.scale-up { /* New animation */
+    transform: scale(0.8);
+}
+.slide-up { /* New animation */
+    transform: translateY(50px);
+}
+
+/* Project image hover effect */
+.project-image-hover {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.project-image-hover:hover {
+    transform: scale(1.03);
+    box-shadow: 0 0 35px rgba(0, 255, 157, 0.6);
+}
+
+/* NEW: Tech Tags as Buttons */
+.tech-tag {
+    display: inline-block;
+    background-color: rgba(0, 255, 157, 0.1);
+    color: #00ff9d;
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px; /* Pill shape */
+    font-size: 0.875rem; /* sm text */
+    font-weight: 600; /* semi-bold */
+    margin-right: 0.5rem;
+    margin-top: 0.5rem;
+    border: 1px solid rgba(0, 255, 157, 0.3);
+    transition: all 0.3s ease;
+    cursor: pointer;
+    box-shadow: 0 0 5px rgba(0, 255, 157, 0.2);
+    /* Initial state for animation */
+    opacity: 0;
+    transform: translateY(10px);
+}
+.tech-tag:hover {
+    background-color: rgba(0, 255, 157, 0.25);
+    color: #00ff9d;
+    border-color: #00ff9d;
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 0 15px rgba(0, 255, 157, 0.5);
+}
+
+
+
+/* NEW: Projects Section Background */
+.projects-bg {
+    background: linear-gradient(to top, #1a1a2e, #0f0f23);
+    position: relative;
+    overflow: hidden;
+}
+.projects-bg::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('data:image/svg+xml,%3Csvg width="20" height="20" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"%3E%3Cg fill="%2300ff9d" fill-opacity="0.12" fill-rule="evenodd"%3E%3Ccircle cx="3" cy="3" r="3"/%3E%3Ccircle cx="13" cy="13" r="3"/%3E%3C/g%3E%3C/svg%3E');
+    background-size: 20px 20px;
+    opacity: 0.9;
+    z-index: -1;
+}
+
+
+/* NEW: Testimonials Section - New Design */
+.testimonial-card-new {
+    position: relative;
+    background: linear-gradient(145deg, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.4));
+    border-radius: 15px;
+    padding: 2.5rem; /* Increased padding */
+    box-shadow: 0 10px 30px rgba(0, 255, 157, 0.15); /* Softer, wider shadow */
+    transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1); /* Smooth transition */
+    overflow: hidden;
+    border: 1px solid transparent; /* Base border */
+}
+
+.testimonial-card-new::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(45deg, #00ff9d, #3498db); /* Gradient border effect */
+    z-index: -1;
+    border-radius: 17px; /* Slightly larger than card border-radius */
+    opacity: 0; /* Hidden by default */
+    transition: opacity 0.4s ease;
+}
+
+.testimonial-card-new:hover {
+    transform: translateY(-10px) scale(1.03); /* More pronounced lift */
+    box-shadow: 0 15px 45px rgba(0, 255, 157, 0.3); /* Stronger shadow on hover */
+}
+
+.testimonial-card-new:hover::before {
+    opacity: 1; /* Show gradient border on hover */
+}
+
+.testimonial-quote {
+    font-size: 1.25rem; /* Larger quote text */
+    line-height: 1.6;
+    color: #e0e0e0; /* Lighter gray for readability */
+    margin-bottom: 1.5rem;
+    position: relative;
+}
+
+.testimonial-quote::before {
+    content: '“'; /* Opening quote mark */
+    font-family: serif;
+    font-size: 4rem;
+    color: rgba(0, 255, 157, 0.5);
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    opacity: 0.3;
+    z-index: 0;
+}
+
+.testimonial-quote::after {
+    content: '”'; /* Closing quote mark */
+    font-family: serif;
+    font-size: 4rem;
+    color: rgba(0, 255, 157, 0.5);
+    position: absolute;
+    bottom: -30px;
+    right: -10px;
+    opacity: 0.3;
+    z-index: 0;
+}
+
+.testimonial-author {
+    font-size: 1.1rem; /* Slightly larger author text */
+    color: #00ff9d; /* Green color */
+    font-weight: 700;
+    text-align: right; /* Align author to the right */
+    padding-top: 1rem; /* Space from quote */
+    border-top: 1px solid rgba(0, 255, 157, 0.2); /* Separator line */
+}
+
+
+/* Testimonial card entry animations (re-used, but applied to testimonial-card-new) */
+.testimonial-card-new.fade-in-up {
+    opacity: 0;
+    transform: translateY(30px); /* More pronounced slide up */
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+.testimonial-card-new.fade-in-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+.testimonial-card-new.fade-in-up.delay-1 { transition-delay: 0.1s; }
+.testimonial-card-new.fade-in-up.delay-2 { transition-delay: 0.2s; }
+.testimonial-card-new.fade-in-up.delay-3 { transition-delay: 0.3s; }
+.testimonial-card-new.fade-in-up.delay-4 { transition-delay: 0.4s; }
+.testimonial-card-new.fade-in-up.delay-5 { transition-delay: 0.5s; }
+.testimonial-card-new.fade-in-up.delay-6 { transition-delay: 0.6s; }
+.testimonial-card-new.fade-in-up.delay-7 { transition-delay: 0.7s; }
+
+/* NEW: Testimonials Section Background */
+.testimonials-bg {
+    background: linear-gradient(180deg, #0f0f23, #1a1a2e);
+    position: relative;
+    overflow: hidden;
+}
+.testimonials-bg::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('data:image/svg+xml,%3Csvg width="40" height="40" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"%3E%3Cg fill="%2300ff9d" fill-opacity="0.05" fill-rule="evenodd"%3E%3Cpath d="M0 40L40 0H20L0 20V40zm20 0L40 20V0H20L0 20h20z"/%3E%3C/g%3E%3C/svg%3E');
+    background-size: 40px 40px;
+    opacity: 0.8;
+    z-index: -1;
+}
+
+/* NEW: Services Section Background */
+.services-bg {
+    background: linear-gradient(to bottom, #0f0f23, #16213e);
+    position: relative;
+    overflow: hidden;
+}
+.services-bg::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('data:image/svg+xml,%3Csvg width="100" height="100" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"%3E%3Cpath d="M11 0c0 5.523 4.477 10 10 10 5.523 0 10-4.477 10-10S26.523 0 21 0s-10 4.477-10 10zM49 8c0 5.523 4.477 10 10 10 5.523 0 10-4.477 10-10S64.523 8 59 8s-10 4.477-10 10zM11 48c0 5.523 4.477 10 10 10 5.523 0 10-4.477 10-10S26.523 48 21 48s-10 4.477-10 10zM49 58c0 5.523 4.477 10 10 10 5.523 0 10-4.477 10-10S64.523 58 59 58s-10 4.477-10 10z" fill="%2300ff9d" fill-opacity="0.08"/%3E%3C/svg%3E');
+    background-size: 100px 100px;
+    opacity: 0.9;
+    z-index: -1;
+}
+
+/* NEW: Contact Section Background */
+.contact-bg {
+    background: linear-gradient(to top, #16213e, #0f0f23);
+    position: relative;
+    overflow: hidden;
+}
+.contact-bg::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('data:image/svg+xml,%3Csvg width="6" height="6" viewBox="0 0 6 6" xmlns="http://www.w3.org/2000/svg"%3E%3Cg fill="%2300ff9d" fill-opacity="0.15" fill-rule="evenodd"%3E%3Cpath d="M5 0h1L0 6V5zM6 5v1H0z"/%3E%3C/g%3E%3C/svg%3E');
+    opacity: 0.7;
+    z-index: -1;
+}
+
+
+/* Text Typing Effect */
+.typing-text-container p {
+    white-space: normal;
+    overflow-wrap: break-word;
+}
+.typing-word span {
+    display: inline-block;
+    white-space: pre;
+    overflow: hidden;
+    vertical-align: bottom;
+    animation: none !important;
+}
+.typing-word {
+    white-space: nowrap;
+    overflow: hidden;
+    display: inline-block;
+}
+
+/* Footer glow */
+.footer-glow {
+    box-shadow: 0 0 50px rgba(0, 255, 157, 0.6); /* Stronger footer glow */
+    transition: box-shadow 0.5s ease;
+}
+.footer-glow:hover {
+    box-shadow: 0 0 70px rgba(0, 255, 157, 0.9); /* Even stronger on hover */
+}
+
+/* Responsive adjustments for mobile */
+@media (max-width: 768px) {
+    .skills-3d-container {
+        height: 50vh; /* Adjusted for mobile */
+        perspective: 800px;
+    }
+    .skills-3d-sphere {
+        width: 400px; /* Adjusted for mobile */
+        height: 400px; /* Adjusted for mobile */
+    }
+    .skill-item-wrapper {
+        width: 100px;
+        height: 100px;
+        margin-top: -50px;
+        margin-left: -50px;
+    }
+    /* Disable matrix rain and aurora on mobile for performance */
+    .matrix-rain-container, .aurora-effect {
+        display: none;
+    }
+    /* Project item animations for mobile */
+    .project-item.fade-in-left,
+    .project-item.fade-in-right,
+    .project-item.scale-up,
+    .project-item.slide-up {
+        transform: none; /* Remove horizontal/vertical transforms */
+    }
+}
